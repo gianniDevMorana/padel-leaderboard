@@ -105,17 +105,13 @@ function saveMatchCard() {
     p2Sets: p2Games,
   };
 
-  console.log(match);
-
   const setsWon = countSetsWon(match);
 
   if (setsWon.player1Wins === setsWon.player2Wins) {
     const noDrawMessage = document.getElementById("draw-msg");
     noDrawMessage.style.display = "inline";
     return;
-  };
-
-  console.log(setsWon);
+  }
 
   matchCard.style.display = "none";
   addMatchBtn.style.display = "inline";
@@ -127,7 +123,6 @@ function saveMatchCard() {
   const matches = JSON.parse(localStorage.getItem("matches"));
 
   matches.push(match);
-  console.log(matches);
 
   localStorage.setItem("matches", JSON.stringify(matches));
 
@@ -217,11 +212,6 @@ function renderSelectDateMatch() {
 
   for (let i = 0; i < matches.length; i++) {
     const match = matches[i];
-    console.log(match.p1);
-    console.log(match.p2);
-    console.log(match.p1Sets);
-    console.log(match.p2Sets);
-    console.log(i + 1);
 
     const dayKey = dateFormatting(match.date);
 
@@ -262,12 +252,7 @@ function sortMatchesCards(savedMatches) {
 
   for (let i = 0; i < savedMatches.length; i++) {
     const match = savedMatches[i];
-    console.log(match.p1);
-    console.log(match.p2);
-    console.log(match.p1Sets);
-    console.log(match.p2Sets);
-    console.log(i + 1);
-
+  
     const dayKey = dateFormatting(match.date);
 
     if (!uniqueDates.includes(dayKey)) {
@@ -345,8 +330,6 @@ function updateLeaderboard(savedMatches) {
       stats[match.p2].wins += 1;
       stats[match.p1].losses += 1;
     }
-
-    console.log(setsWon);
   }
 }
 
