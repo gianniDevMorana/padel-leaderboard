@@ -97,9 +97,6 @@ function saveMatchCard() {
     if (!isValidSet && !isValidTiebreak) return;
   }
 
-  matchCard.style.display = "none";
-  addMatchBtn.style.display = "inline";
-
   const match = {
     date: dateMatch.getTime(),
     p1: player1.value,
@@ -109,6 +106,19 @@ function saveMatchCard() {
   };
 
   console.log(match);
+
+  const setsWon = countSetsWon(match);
+
+  if (setsWon.player1Wins === setsWon.player2Wins) {
+    const noDrawMessage = document.getElementById("draw-msg");
+    noDrawMessage.style.display = "inline";
+    return;
+  };
+
+  console.log(setsWon);
+
+  matchCard.style.display = "none";
+  addMatchBtn.style.display = "inline";
 
   if (localStorage.getItem("matches") === null) {
     localStorage.setItem("matches", JSON.stringify([]));
@@ -291,6 +301,26 @@ function dateFormatting(timestamp) {
   return dateMatchFormat;
 }
 
+function countSetsWon(matchChecked) {
+  let p1SetWins = 0;
+  let p2SetWins = 0;
+
+  for (let i = 0; i < matchChecked.p1Sets.length; i++) {
+    if (matchChecked.p1Sets[i] > matchChecked.p2Sets[i]) {
+      p1SetWins += 1;
+    } else if (matchChecked.p2Sets[i] > matchChecked.p1Sets[i]) {
+      p2SetWins += 1;
+    }
+  }
+
+  const playersWins = {
+    player1Wins: p1SetWins,
+    player2Wins: p2SetWins,
+  };
+
+  return playersWins;
+}
+
 function updateLeaderboard(savedMatches) {
   const stats = {};
 
@@ -306,26 +336,17 @@ function updateLeaderboard(savedMatches) {
     stats[match.p1].played += 1;
     stats[match.p2].played += 1;
 
-    let p1SetsWin = 0;
-    let p2SetsWin = 0;
+    const setsWon = countSetsWon(match);
 
-    for (let j = 0; j < match.p1Sets.length; j++) {
-      if (match.p1Sets[j] > match.p2Sets[j]) {
-        p1SetsWin += 1;
-      } else if (match.p2Sets[j] > match.p1Sets[j]) {
-        p2SetsWin += 1;
-      }
-    }
-
-    if (p1SetsWin > p2SetsWin) {
+    if (setsWon.player1Wins > setsWon.player2Wins) {
       stats[match.p1].wins += 1;
       stats[match.p2].losses += 1;
-    } else if (p2SetsWin > p1SetsWin) {
+    } else if (setsWon.player2Wins > setsWon.player1Wins) {
       stats[match.p2].wins += 1;
       stats[match.p1].losses += 1;
     }
 
-    console.log(stats);
+    console.log(setsWon);
   }
 }
 
