@@ -5,13 +5,17 @@ const player1 = document.getElementById("player-1");
 const player2 = document.getElementById("player-2");
 const saveMatchBtn = document.getElementById("save-match-btn");
 const createSetBtn = document.getElementById("create-set-btn");
+const dateSelect = document.getElementById("date-select");
 
 addMatchBtn.addEventListener("click", generateMatchCard);
 saveMatchBtn.addEventListener("click", saveMatchCard);
 createSetBtn.addEventListener("click", createSets);
+dateSelect.addEventListener("change", renderSelectDateMatch);
 
 function generateMatchCard() {
   const matchCard = document.getElementById("match-card");
+  const noDrawMessage = document.getElementById("draw-msg");
+  noDrawMessage.style.display = "none";
   matchCard.style.display = "flex";
   addMatchBtn.style.display = "none";
 }
@@ -129,7 +133,6 @@ function saveMatchCard() {
   sortMatchesCards(matches);
 
   const dayKey = dateFormatting(match.date);
-  const dateSelect = document.getElementById("date-select");
 
   dateSelect.value = dayKey;
 
@@ -197,6 +200,8 @@ function renderSelectDateMatch() {
 
   const matchHistory = document.getElementById("match-history");
 
+  matchHistory.innerHTML = "";
+
   if (matches.length === 0) {
     const emptyMatchesMsg = document.createElement("p");
     emptyMatchesMsg.innerText = "No matches yet.";
@@ -205,10 +210,6 @@ function renderSelectDateMatch() {
   }
 
   matches.sort(compareDates);
-
-  matchHistory.innerHTML = "";
-
-  const dateSelect = document.getElementById("date-select");
 
   for (let i = 0; i < matches.length; i++) {
     const match = matches[i];
@@ -232,27 +233,19 @@ function compareDates(a, b) {
 }
 
 function sortMatchesCards(savedMatches) {
-  const matchHistory = document.getElementById("match-history");
-
   if (savedMatches.length === 0) {
-    const emptyMatchesMsg = document.createElement("p");
-    emptyMatchesMsg.innerText = "No matches yet.";
-    matchHistory.appendChild(emptyMatchesMsg);
     return;
   }
 
   savedMatches.sort(compareDates);
 
-  matchHistory.innerHTML = "";
-
-  const dateSelect = document.getElementById("date-select");
   dateSelect.innerHTML = "";
 
   const uniqueDates = [];
 
   for (let i = 0; i < savedMatches.length; i++) {
     const match = savedMatches[i];
-  
+
     const dayKey = dateFormatting(match.date);
 
     if (!uniqueDates.includes(dayKey)) {
@@ -266,9 +259,6 @@ function sortMatchesCards(savedMatches) {
     dateOption.innerText = `${uniqueDates[i]}`;
     dateSelect.appendChild(dateOption);
   }
-
-  dateSelect.addEventListener("change", renderSelectDateMatch);
-  renderSelectDateMatch();
 }
 
 function dateFormatting(timestamp) {
@@ -341,6 +331,7 @@ function onLoad() {
   const matches = JSON.parse(localStorage.getItem("matches"));
 
   sortMatchesCards(matches);
+  renderSelectDateMatch();
   updateLeaderboard(matches);
 }
 
