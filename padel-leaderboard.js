@@ -232,6 +232,17 @@ function compareDates(a, b) {
   return b.date - a.date;
 }
 
+function rankPlayers(a, b) {
+  if (a.wins !== b.wins) {
+    return a.wins - b.wins;
+  } else if (a.wins === b.wins) {
+    return b.losses - a.losses;
+  } else if (a.wins === b.wins && a.losses === b.losses) {
+    return a.name.localeCompare(b.name);
+  }
+  return;
+}
+
 function sortMatchesCards(savedMatches) {
   if (savedMatches.length === 0) {
     return;
@@ -297,6 +308,9 @@ function countSetsWon(matchChecked) {
 }
 
 function updateLeaderboard(savedMatches) {
+  // const leaderboardBody = document.getElementById("leaderboard-body");
+  // leaderboardBody.innerHTML = "";
+
   const stats = {};
 
   for (let i = 0; i < savedMatches.length; i++) {
@@ -321,6 +335,19 @@ function updateLeaderboard(savedMatches) {
       stats[match.p1].losses += 1;
     }
   }
+
+  getRankedPlayers(stats);
+  console.log(stats);
+}
+
+function getRankedPlayers(statsObject) {
+  const statsEntries = Object.entries(statsObject);
+  const mappedArr = statsEntries.map((entry) => ( { "name": entry[0], "wins": entry[1].wins, "losses": entry[1].losses, "played": entry[1].played}));
+
+  rankPlayers();
+
+  console.log(mappedArr);
+  return mappedArr;
 }
 
 function onLoad() {
