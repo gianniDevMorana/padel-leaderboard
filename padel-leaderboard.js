@@ -234,13 +234,12 @@ function compareDates(a, b) {
 
 function rankPlayers(a, b) {
   if (a.wins !== b.wins) {
-    return a.wins - b.wins;
-  } else if (a.wins === b.wins) {
-    return b.losses - a.losses;
+    return b.wins - a.wins;
+  } else if (a.wins === b.wins && a.losses !== b.losses) {
+    return a.losses - b.losses;
   } else if (a.wins === b.wins && a.losses === b.losses) {
     return a.name.localeCompare(b.name);
   }
-  return;
 }
 
 function sortMatchesCards(savedMatches) {
@@ -336,17 +335,15 @@ function updateLeaderboard(savedMatches) {
     }
   }
 
-  getRankedPlayers(stats);
-  console.log(stats);
+  const rankedPlayers = getRankedPlayers(stats);
 }
 
 function getRankedPlayers(statsObject) {
   const statsEntries = Object.entries(statsObject);
   const mappedArr = statsEntries.map((entry) => ( { "name": entry[0], "wins": entry[1].wins, "losses": entry[1].losses, "played": entry[1].played}));
 
-  rankPlayers();
+  mappedArr.sort(rankPlayers);
 
-  console.log(mappedArr);
   return mappedArr;
 }
 
