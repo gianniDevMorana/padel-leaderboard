@@ -307,9 +307,6 @@ function countSetsWon(matchChecked) {
 }
 
 function updateLeaderboard(savedMatches) {
-  // const leaderboardBody = document.getElementById("leaderboard-body");
-  // leaderboardBody.innerHTML = "";
-
   const stats = {};
 
   for (let i = 0; i < savedMatches.length; i++) {
@@ -336,6 +333,8 @@ function updateLeaderboard(savedMatches) {
   }
 
   const rankedPlayers = getRankedPlayers(stats);
+
+  renderLeaderboardTable(rankedPlayers);
 }
 
 function getRankedPlayers(statsObject) {
@@ -350,6 +349,40 @@ function getRankedPlayers(statsObject) {
   mappedArr.sort(rankPlayers);
 
   return mappedArr;
+}
+
+function renderLeaderboardTable(ranking) {
+  const leaderboardBody = document.getElementById("leaderboard-body");
+  leaderboardBody.innerHTML = "";
+
+  for (let i = 0; i < ranking.length; i++) {
+    const tableRow = document.createElement("tr");
+    const rankPlayerCell = document.createElement("td");
+    rankPlayerCell.setAttribute("class", "rank-col");
+    rankPlayerCell.innerText = i + 1;
+
+    const playerNameCell = document.createElement("td");
+    playerNameCell.innerText = ranking[i].name;
+
+    const playerWinsCell = document.createElement("td");
+    playerWinsCell.setAttribute("class", "wins-col");
+    playerWinsCell.innerText = ranking[i].wins;
+
+    const playerLossesCell = document.createElement("td");
+    playerLossesCell.setAttribute("class", "losses-col");
+    playerLossesCell.innerText = ranking[i].losses;
+
+    const playerPlayedCell = document.createElement("td");
+    playerPlayedCell.setAttribute("class", "played-col");
+    playerPlayedCell.innerText = ranking[i].played;
+
+    leaderboardBody.appendChild(tableRow);
+    tableRow.appendChild(rankPlayerCell);
+    tableRow.appendChild(playerNameCell);
+    tableRow.appendChild(playerWinsCell);
+    tableRow.appendChild(playerLossesCell);
+    tableRow.appendChild(playerPlayedCell);
+  }
 }
 
 function onLoad() {

@@ -79,9 +79,10 @@ caption {
   border: 0;
 }
 
-#wins-col,
-#losses-col,
-#played-col {
+.rank-col,
+.wins-col,
+.losses-col,
+.played-col {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
