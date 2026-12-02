@@ -340,7 +340,12 @@ function updateLeaderboard(savedMatches) {
 
 function getRankedPlayers(statsObject) {
   const statsEntries = Object.entries(statsObject);
-  const mappedArr = statsEntries.map((entry) => ( { "name": entry[0], "wins": entry[1].wins, "losses": entry[1].losses, "played": entry[1].played}));
+  const mappedArr = statsEntries.map((entry) => ({
+    name: entry[0],
+    wins: entry[1].wins,
+    losses: entry[1].losses,
+    played: entry[1].played,
+  }));
 
   mappedArr.sort(rankPlayers);
 
