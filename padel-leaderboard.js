@@ -335,6 +335,8 @@ function updateLeaderboard(savedMatches) {
   const rankedPlayers = getRankedPlayers(stats);
 
   renderLeaderboardTable(rankedPlayers);
+
+  renderPodiun(rankedPlayers);
 }
 
 function getRankedPlayers(statsObject) {
@@ -382,6 +384,18 @@ function renderLeaderboardTable(ranking) {
     tableRow.appendChild(playerWinsCell);
     tableRow.appendChild(playerLossesCell);
     tableRow.appendChild(playerPlayedCell);
+  }
+}
+
+function renderPodiun(ranking) {
+  const podium = document.getElementById("podium");
+  podium.innerHTML = "";
+
+  for (let i = 0; i < ranking[3]; i++) {
+    const position = document.createElement("li");
+    position.innerText = ranking[i].name;
+
+    podium.appendChild(position);
   }
 }
 
