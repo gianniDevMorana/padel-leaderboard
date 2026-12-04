@@ -92,8 +92,8 @@ function saveMatchCard() {
     }
 
     if (
-      (p1Games[i] === 7 && p2Games[i] === 5) ||
-      (p1Games[i] === 5 && p2Games[i] === 7)
+      (p1Games[i] === 7 && (p2Games[i] === 5 || p2Games[i] === 6)) ||
+      ((p1Games[i] === 5 || p1Games[i] === 6) && p2Games[i] === 7)
     ) {
       isValidTiebreak = true;
     }
