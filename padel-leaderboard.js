@@ -85,15 +85,15 @@ function saveMatchCard() {
     let isValidTiebreak = false;
 
     if (
-      (p1Games[i] === 6 && p2Games[i] < 6) ||
-      (p1Games[i] < 6 && p2Games[i] === 6)
+      (p1Games[i] === 6 && p2Games[i] < 5) ||
+      (p1Games[i] < 5 && p2Games[i] === 6)
     ) {
       isValidSet = true;
     }
 
     if (
-      (p1Games[i] === 7 && p2Games[i] === 6) ||
-      (p1Games[i] === 6 && p2Games[i] === 7)
+      (p1Games[i] === 7 && p2Games[i] === 5) ||
+      (p1Games[i] === 5 && p2Games[i] === 7)
     ) {
       isValidTiebreak = true;
     }
@@ -149,13 +149,7 @@ function saveMatchCard() {
   updateLeaderboard(matches);
 }
 
-function renderMatchCard(
-  timestamp,
-  player1,
-  player2,
-  player1Sets,
-  player2Sets,
-) {
+function renderMatchCard(timestamp, p1, p2, player1Sets, player2Sets) {
   const matchHistory = document.getElementById("match-history");
   const matchSaved = document.createElement("div");
   matchSaved.setAttribute("class", "match-saved");
@@ -164,9 +158,9 @@ function renderMatchCard(
   const playersSaved = document.createElement("div");
   playersSaved.setAttribute("class", "players-saved");
   const player1Saved = document.createElement("p");
-  player1Saved.innerText = player1;
+  player1Saved.innerText = p1;
   const player2Saved = document.createElement("p");
-  player2Saved.innerText = player2;
+  player2Saved.innerText = p2;
   const playerSetsContainer = document.createElement("div");
   playerSetsContainer.setAttribute("class", "sets-saved");
   const player1SetsContainer = document.createElement("div");
@@ -235,9 +229,9 @@ function compareDates(a, b) {
 function rankPlayers(a, b) {
   if (a.wins !== b.wins) {
     return b.wins - a.wins;
-  } else if (a.wins === b.wins && a.losses !== b.losses) {
+  } else if (a.losses !== b.losses) {
     return a.losses - b.losses;
-  } else if (a.wins === b.wins && a.losses === b.losses) {
+  } else if (a.losses === b.losses) {
     return a.name.localeCompare(b.name);
   }
 }
